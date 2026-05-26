@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>식품 행정처분 사례 | SafeNutri</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./data.js"></script>
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <header class="page-header">
+      <div class="header-inner">
+        <p class="eyebrow">FOOD SAFETY ADMINISTRATIVE CASES</p>
+        <h1>식품 행정처분 사례</h1>
+        <p class="intro">
+          식품제조가공업 행정처분 공개 사례를 식품유형, 처분종류, 위반유형으로 확인하세요.
+        </p>
+      </div>
+    </header>
+
+    <main class="page-content">
+      <section class="filter-panel" aria-label="사례 필터">
+        <div class="filter-row">
+          <h2 class="filter-title">식품유형</h2>
+          <div id="food-type-filters" class="filter-options" role="group" aria-label="식품유형 선택"></div>
+        </div>
+        <div class="filter-row">
+          <h2 class="filter-title">처분종류</h2>
+          <div id="disposition-filters" class="filter-options disposition-options" role="group" aria-label="처분종류 선택"></div>
+        </div>
+        <div class="filter-row">
+          <h2 class="filter-title">위반유형</h2>
+          <div id="violation-type-filters" class="filter-options violation-options" role="group" aria-label="위반유형 선택"></div>
+        </div>
+        <label class="search-box" for="case-search">
+          <span class="sr-only">사례 검색</span>
+          <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m21 20-4.8-4.8m2.05-4.45a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Z"/>
+          </svg>
+          <input
+            id="case-search"
+            type="search"
+            autocomplete="off"
+            placeholder="업체명, 식품유형, 위반내용, 처분내용 검색"
+          >
+        </label>
+      </section>
+
+      <section class="results" aria-live="polite">
+        <div class="results-head">
+          <h2>행정처분 사례 목록</h2>
+          <p id="result-count" class="result-count">자료를 불러오는 중입니다.</p>
+        </div>
+        <div id="case-list" class="case-list"></div>
+        <div id="empty-result" class="empty-result" hidden>
+          <strong>검색 결과가 없습니다.</strong>
+          <p>필터를 변경하거나 검색어를 다시 입력해 보세요.</p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
